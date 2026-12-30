@@ -1,0 +1,18 @@
+# Gym Management System (Flask)
+
+A basic Gym Management System web application built with **Flask**, **HTML**, and **CSS**.
+
+## Pages Included
+- **Home (`/`)**: Welcome message and gym highlights.
+- **About Us (`/about`)**: Gym mission, coaching team, and facilities.
+- **Membership (`/membership`)**: Membership plans and services.
+
+## Folder Structure
+- `app.py`: Flask routes and dynamic data
+- `templates/`: HTML templates (`base.html`, `home.html`, `about.html`, `membership.html`)
+- `static/`: CSS stylesheet (`style.css`)
+
+## Run Locally
+1. Install Flask:
+   ```bash
+   pip install flask

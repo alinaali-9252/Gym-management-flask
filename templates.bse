@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ gym.name }} - {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="{{ url_for('home') }}">{{ gym.name }}</a>
+      <nav>
+        <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'home' else '' }}">Home</a>
+        <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'about' else '' }}">About Us</a>
+        <a href="{{ url_for('membership') }}" class="{{ 'active' if page == 'membership' else '' }}">Membership</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

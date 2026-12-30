@@ -1,0 +1,41 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+GYM_DATA = {
+    "name": "FitZone Gym",
+    "tagline": "Strength, discipline, and sustainable conditioning.",
+    "highlights": [
+        "Free weights, racks, and turf conditioning zone",
+        "Structured beginner-to-advanced coaching blocks",
+        "Clean showers, lockers, and recovery area",
+    ],
+    "mission": "Build consistent training habits through practical coaching and reliable equipment.",
+    "team": [
+        {"name": "Tariq Mahmood", "role": "Head Strength Coach"},
+        {"name": "Sana Farooq", "role": "Mobility & Conditioning Lead"},
+    ],
+    "facilities": ["Cardio Deck", "Powerlifting Racks", "Locker Rooms", "Supplement Bar"],
+    "plans": [
+        {"name": "Basic", "price": "PKR 4,500/mo", "perks": ["Gym floor access", "Locker use"]},
+        {"name": "Standard", "price": "PKR 7,500/mo", "perks": ["Gym floor + group sessions", "Monthly assessment"]},
+        {"name": "Pro", "price": "PKR 12,000/mo", "perks": ["24/7 access", "Custom programming", "Coach check-ins"]},
+    ],
+}
+
+@app.route("/")
+def home():
+    return render_template("home.html", gym=GYM_DATA, page="home")
+
+@app.route("/about")
+def about():
+    return render_template("about.html", gym=GYM_DATA, page="about")
+
+@app.route("/membership")
+def membership():
+    return render_template("membership.html", gym=GYM_DATA, page="membership")
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+
